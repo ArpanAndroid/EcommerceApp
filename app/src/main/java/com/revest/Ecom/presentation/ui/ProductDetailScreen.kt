@@ -41,7 +41,6 @@ fun ProductDetailScreen(
     val cartItems by viewModel.cartItems.collectAsState()
     val scrollState = rememberScrollState()
 
-    // Track "Added to cart" snackbar
     var showAddedSnack by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -73,7 +72,6 @@ fun ProductDetailScreen(
                     }
                 },
                 actions = {
-                    // Cart icon with badge
                     val cartCount = cartItems.sumOf { it.quantity }
                     Box {
                         IconButton(onClick = { viewModel.goToCart() }) {
@@ -225,7 +223,6 @@ fun ProductDetailScreen(
                             .fillMaxSize()
                             .verticalScroll(scrollState)
                     ) {
-                        // ── Product Image ──────────────────────────────
                         AsyncImage(
                             model = product.thumbnail,
                             contentDescription = product.title,
@@ -241,7 +238,6 @@ fun ProductDetailScreen(
                                 .fillMaxWidth()
                                 .padding(horizontal = 20.dp, vertical = 16.dp)
                         ) {
-                            // Category + Brand
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Box(
                                     modifier = Modifier
@@ -276,7 +272,6 @@ fun ProductDetailScreen(
 
                             Spacer(modifier = Modifier.height(10.dp))
 
-                            // Title
                             Text(
                                 text = product.title,
                                 fontSize = 22.sp,
@@ -286,7 +281,6 @@ fun ProductDetailScreen(
 
                             Spacer(modifier = Modifier.height(8.dp))
 
-                            // Rating + Stock row
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -311,7 +305,6 @@ fun ProductDetailScreen(
 
                             Spacer(modifier = Modifier.height(4.dp))
 
-                            // Availability
                             val stockColor = when {
                                 product.availabilityStatus.contains("Low", ignoreCase = true) -> Color(0xFFFFA000)
                                 product.availabilityStatus.contains("Out", ignoreCase = true) -> MaterialTheme.colorScheme.error
@@ -328,7 +321,6 @@ fun ProductDetailScreen(
                             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            // Tags
                             if (product.tags.isNotEmpty()) {
                                 Row(
                                     modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -344,7 +336,6 @@ fun ProductDetailScreen(
                                 Spacer(modifier = Modifier.height(16.dp))
                             }
 
-                            // Description
                             SectionTitle("About this item")
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
@@ -358,7 +349,6 @@ fun ProductDetailScreen(
                             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            // Shipping / Warranty / Return Info
                             SectionTitle("Delivery & Returns")
                             Spacer(modifier = Modifier.height(8.dp))
                             InfoRow("🚚", "Shipping", product.shippingInformation)
@@ -368,7 +358,6 @@ fun ProductDetailScreen(
                             InfoRow("⚖️", "Weight", "${product.weight}g")
                             InfoRow("🔖", "SKU", product.sku)
 
-                            // Reviews Section
                             if (product.reviews.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(16.dp))
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
@@ -423,7 +412,6 @@ fun ProductDetailScreen(
                                 }
                             }
 
-                            // Bottom spacing so content clears the bottom bar
                             Spacer(modifier = Modifier.height(100.dp))
                         }
                     }

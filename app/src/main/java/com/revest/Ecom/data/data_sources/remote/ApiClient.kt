@@ -20,10 +20,9 @@ import kotlinx.serialization.json.JsonElement
 class ApiClient {
 
     val client = HttpClient(OkHttp) {
-        // ContentNegotiation is used to automatically parse JSON request and response bodies
         install(ContentNegotiation) {
             json(Json {
-                ignoreUnknownKeys = true // Prevents app crashes if the API returns new or undocumented JSON fields
+                ignoreUnknownKeys = true 
                 prettyPrint = true
                 isLenient = true
             })

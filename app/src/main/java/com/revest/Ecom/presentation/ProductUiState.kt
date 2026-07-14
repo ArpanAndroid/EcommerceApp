@@ -13,13 +13,11 @@ data class ProductListState(
     val hasMore: Boolean = true,
     val errorMessage: String? = null,
     
-    // Category list and selected filter
     val categories: List<Category> = emptyList(),
     val selectedCategory: String? = null,
     
-    // Sorting configs
     val sortBy: String? = null,
-    val order: String = "asc" // "asc" or "desc"
+    val order: String = "asc" 
 )
 
 

@@ -45,13 +45,11 @@ fun CartScreen(
     val cartItems by viewModel.cartItems.collectAsState()
     val orderPlaced by viewModel.orderPlaced.collectAsState()
 
-    // Derived totals
     val subtotal = cartItems.sumOf { it.product.discountedPrice * it.quantity }
     val savings  = cartItems.sumOf { (it.product.price - it.product.discountedPrice) * it.quantity }
     val shipping = if (subtotal > 50.0) 0.0 else 4.99
     val grandTotal = subtotal + shipping
 
-    // Order success dialog
     if (orderPlaced) {
         OrderSuccessDialog(
             onDismiss = {
@@ -101,7 +99,6 @@ fun CartScreen(
                             .padding(horizontal = 20.dp, vertical = 16.dp)
                             .navigationBarsPadding()
                     ) {
-                        // Price breakdown
                         PriceRow("Subtotal", subtotal)
                         if (savings > 0) {
                             PriceRow("You Save", -savings, valueColor = Color(0xFF4CAF50))
@@ -163,7 +160,6 @@ fun CartScreen(
         modifier = modifier.fillMaxSize()
     ) { innerPadding ->
         if (cartItems.isEmpty()) {
-            // Empty cart state
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -204,7 +200,7 @@ fun CartScreen(
                     start = 16.dp,
                     end = 16.dp,
                     top = 12.dp,
-                    bottom = 200.dp   // clearance for bottom bar
+                    bottom = 200.dp   
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -241,7 +237,6 @@ private fun CartItemCard(
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Product thumbnail
             AsyncImage(
                 model = item.product.thumbnail,
                 contentDescription = item.product.title,
@@ -273,7 +268,6 @@ private fun CartItemCard(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Price row
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
                         text = "$${String.format("%.2f", item.product.discountedPrice)}",
@@ -296,9 +290,7 @@ private fun CartItemCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Quantity + delete row
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    // Decrease / delete
                     FilledIconButton(
                         onClick = onDecrease,
                         modifier = Modifier.size(30.dp),
@@ -321,7 +313,6 @@ private fun CartItemCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
-                    // Increase
                     FilledIconButton(
                         onClick = onIncrease,
                         modifier = Modifier.size(30.dp),
@@ -338,7 +329,6 @@ private fun CartItemCard(
 
                     Spacer(modifier = Modifier.weight(1f))
 
-                    // Item total
                     Text(
                         text = "$${String.format("%.2f", item.product.discountedPrice * item.quantity)}",
                         fontSize = 14.sp,
@@ -346,7 +336,6 @@ private fun CartItemCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
-                    // Delete button
                     IconButton(
                         onClick = onDelete,
                         modifier = Modifier.size(36.dp)

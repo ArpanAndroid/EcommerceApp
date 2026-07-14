@@ -31,7 +31,6 @@ class ProductRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getProductById(id: Int): Result<Product> {
-        // Return from cache if available
         cache.getProduct(id)?.let { return Result.success(it) }
 
         return try {
@@ -60,7 +59,6 @@ class ProductRepositoryImpl @Inject constructor(
         skip: Int,
         selectFields: List<String>
     ): Result<List<Product>> {
-        // Return cached page if no special select filters are applied
         if (selectFields.isEmpty()) {
             cache.getPage(skip)?.let { return Result.success(it) }
         }
@@ -73,10 +71,8 @@ class ProductRepositoryImpl @Inject constructor(
             val response: ProductResponseDto = apiClient.get(url)
             val products = response.products?.map { it.toDomain() } ?: emptyList()
 
-            // Cache the page for later (only non-selective queries)
             if (selectFields.isEmpty()) {
                 cache.savePage(skip, products)
-                // Also cache individual product details
                 products.forEach { cache.saveProduct(it) }
             }
 
@@ -150,7 +146,7 @@ class ProductRepositoryImpl @Inject constructor(
             val dto = product.toDto()
             val response: ProductDto = apiClient.put("$baseUrl/$id", dto)
             val updated = response.toDomain()
-            cache.saveProduct(updated)   // Update cache with new data
+            cache.saveProduct(updated)   
             Result.success(updated)
         } catch (e: Exception) {
             Result.failure(e)

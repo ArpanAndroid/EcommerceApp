@@ -103,7 +103,6 @@ class ProductViewModel @Inject constructor(
         searchJob = viewModelScope.launch {
             delay(500)
             if (query.isBlank()) {
-                // Empty query — reset to paginated list
                 _listState.value = _listState.value.copy(
                     selectedCategory = null,
                     sortBy = null
@@ -122,7 +121,7 @@ class ProductViewModel @Inject constructor(
             _listState.value = _listState.value.copy(
                 isLoading = false,
                 products = products,
-                hasMore = false  // search results are not paginated
+                hasMore = false  
             )
         }
         result.onFailure { e ->
@@ -151,7 +150,6 @@ class ProductViewModel @Inject constructor(
         )
         viewModelScope.launch {
             if (categorySlug.isNullOrBlank()) {
-                // No filter — reset to paginated default
                 loadProducts()
             } else {
                 val result = repository.getProductsByCategory(categorySlug)
@@ -159,7 +157,7 @@ class ProductViewModel @Inject constructor(
                     _listState.value = _listState.value.copy(
                         isLoading = false,
                         products = products,
-                        hasMore = false  // category results are not paginated
+                        hasMore = false  
                     )
                 }
                 result.onFailure { e ->
@@ -186,7 +184,7 @@ class ProductViewModel @Inject constructor(
                 _listState.value = _listState.value.copy(
                     isLoading = false,
                     products = products,
-                    hasMore = false  // sorted results come as one flat list
+                    hasMore = false  
                 )
             }
             result.onFailure { e ->

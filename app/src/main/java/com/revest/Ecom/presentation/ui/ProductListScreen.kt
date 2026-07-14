@@ -204,7 +204,6 @@ fun ProductListScreen(
                                 .horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            // "All" chip to clear filter
                             FilterChip(
                                 selected = listState.selectedCategory == null,
                                 onClick = { viewModel.filterByCategory(null) },
